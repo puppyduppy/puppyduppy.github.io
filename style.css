@@ -3,7 +3,7 @@
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--red); color: var(--ink); font: 500 18px/1.65 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -.015em; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip; padding-bottom: var(--barh); }
-img, canvas { display: block; max-width: 100%; }
+img, canvas, video { display: block; max-width: 100%; }
 h1, h2, p { margin: 0; }
 h1, h2 { font-weight: 900; letter-spacing: -.045em; line-height: 1.14; text-wrap: balance; }
 h1 { font-size: clamp(42px, 6.4vw, 96px); }
@@ -38,8 +38,12 @@ button, input { font: inherit; letter-spacing: inherit; }
 .logo path { stroke: #fff; }
 .hero .sub { margin: 20px 0 28px; font-size: clamp(18px, 1.5vw, 22px); max-width: 26em; }
 .hero .dog { position: relative; align-self: end; justify-self: center; }
-#hero { height: min(76vh, 46vw, 640px); width: auto; margin-bottom: -10px; }
-
+/* 영상 한 장에 색(위)과 투명한 정도(아래)가 같이 들어 있다. site.js 가 합쳐서 canvas 에 그리므로 바탕색과 상관없이 테두리가 없다 */
+#hero { height: min(76vh, 46vw, 640px); aspect-ratio: 720 / 792; margin-bottom: -8px; }
+#hero img, #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hero canvas, #hero.on img { opacity: 0; }
+#hero.on canvas { opacity: 1; }
+#hero video { position: absolute; left: 0; bottom: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 /* 신청 */
 form { max-width: 560px; }
 .field { display: flex; padding: 6px; border-radius: 999px; background: #fff; }
@@ -57,19 +61,29 @@ form { max-width: 560px; }
 .done small { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; letter-spacing: -.015em; }
 
 /* 첫 쪽 아래 */
-.land { position: relative; background: #48b9dc; color: #fff; }
-.land img { width: 100%; height: min(86vh, 56vw); min-height: 420px; object-fit: cover; object-position: 50% 80%; }
-.land div { position: absolute; inset: auto max(24px, 5vw) 56px auto; max-width: min(520px, 38vw); padding: 28px 32px 30px; border-radius: 28px; background: var(--milk); color: var(--ink); }
-.land h2 { margin-bottom: 12px; }
-.duo { display: grid; grid-template-columns: 1fr 1fr; }
-.duo section { position: relative; display: flex; flex-direction: column; min-height: min(88vh, 760px); padding-top: clamp(40px, 6vw, 80px); overflow: clip; }
-.duo p { margin-top: 14px; max-width: 22em; }
-.duo img { margin: auto auto -12px; height: min(50vh, 440px); width: auto; }
-.duo .fly { margin: auto; height: auto; width: min(82%, 520px); }
 .last { background: var(--butter); padding-block: clamp(56px, 8vw, 110px) 0; }
 .last .row { display: flex; justify-content: center; margin-top: 40px; }
 .last .row img { height: min(38vh, 24vw, 340px); width: auto; margin: 0 -1.2vw -8px; align-self: end; }
 .last .row img:nth-child(3) { z-index: 2; height: min(42vh, 27vw, 380px); }
+.bits { display: grid; grid-template-columns: 1fr 1fr; gap: 40px max(24px, 5vw); margin-top: clamp(48px, 6vw, 88px); }
+.bits figure { margin: 0; display: flex; flex-direction: column; }
+.bits figcaption { margin-top: 20px; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; }
+.bits strong { font-weight: 900; letter-spacing: -.035em; }
+.bits small { display: block; font-size: 16px; font-weight: 500; }
+.fold, .snap { position: relative; height: clamp(300px, 30vw, 400px); }
+.fold > img { position: absolute; left: 54%; bottom: 47%; height: 53%; width: auto; }
+.fold .pane { position: absolute; inset: auto 0 0; height: 48%; border-radius: 14px; background: #fff; box-shadow: 0 14px 30px rgba(120, 70, 0, .2); overflow: clip; }
+.fold b { display: flex; align-items: center; gap: 8px; padding: 9px 16px; background: #eceef5; font-size: 15px; font-weight: 700; }
+.fold b span { margin-right: auto; }
+.fold b i { width: 11px; height: 11px; border-radius: 50%; background: #c3c8d8; }
+.fold b i:last-child { background: var(--red); }
+.fold p { display: flex; gap: 6%; padding: 24px 6% 0; }
+.fold p i { position: relative; flex: 0 1 74px; aspect-ratio: 5 / 3.7; margin-top: 8px; border-radius: 2px 7px 7px 7px; background: var(--sky); }
+.fold p i::before { content: ""; position: absolute; left: 0; bottom: calc(100% - 2px); width: 46%; height: 9px; border-radius: 5px 5px 0 0; background: #6fb0e2; }
+.snap > span { position: absolute; left: 3%; bottom: 3%; width: 46%; height: 84%; padding: 12px 12px 44px; background: #fff; box-shadow: 0 14px 30px rgba(120, 70, 0, .22); transform: rotate(-5deg); }
+.snap > span::before { content: ""; position: absolute; inset: 12px 12px 44px; background: var(--mint); }
+.snap > span img { position: absolute; left: 12px; bottom: 44px; width: calc(100% - 24px); height: calc(100% - 56px); padding: 6% 0 0; object-fit: cover; object-position: 50% 0; }
+.snap > img { position: absolute; right: 8%; bottom: 0; height: 97%; width: auto; }
 .last .field { box-shadow: 0 0 0 3px var(--ink); }
 .last .field:focus-within { box-shadow: 0 0 0 5px var(--red); }
 .foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding-block: 28px 130px; background: var(--ink); color: #fff; font-size: 15px; }
@@ -139,10 +153,8 @@ form { max-width: 560px; }
   .hero .note { min-height: 0; margin-top: 6px; }
   .field input { padding-left: 18px; }
   .field button { padding: 0 20px; }
-  .land img { height: 62vh; object-position: 32% 80%; }
-  .land div { position: static; border-radius: 0; padding: 32px 24px 40px; max-width: none; }
-  .duo { grid-template-columns: minmax(0, 1fr); }
-  .duo section { min-height: 600px; }
+  .bits { grid-template-columns: minmax(0, 1fr); }
+  .bits figcaption { margin-top: 16px; }
   .last .row img { height: 32vw; margin-inline: -2.4vw; }
   .last .row img:nth-child(3) { height: 37vw; }
   .hour, .lunch { grid-template-columns: minmax(0, 1fr); min-height: 0; }

@@ -10,7 +10,7 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=08e58fa4">
 </head>
 <body>
 <main>
@@ -26,20 +26,16 @@
       <p class="note" role="status"></p>
     </form>
   </div>
-  <div class="dog"><canvas id="hero" width="508" height="600" role="img" aria-label="마우스를 쳐다보는 하얀 말티즈" data-en-label="A white Maltese puppy watching your cursor"></canvas></div>
+  <div class="dog" id="hero"><img src="img/dog/hero.webp?v=2" width="720" height="792" alt="앉아서 이쪽을 보는 하얀 말티즈" data-en-label="A white Maltese puppy sitting and looking at you" fetchpriority="high"><canvas width="720" height="792" aria-hidden="true"></canvas><video src="img/dog/hero.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><video src="img/dog/joy.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
 </section>
-<section class="land">
-  <img src="img/game/land.webp" width="1920" height="1080" alt="강아지랜드에서 원반을 받는 강아지들" data-en-label="Puppies chasing a frisbee in Puppy Land" loading="lazy">
-  <div><h2 data-en="on break,<br>Puppy Land">쉬는 시간엔<br>강아지랜드</h2><p data-en="Ten mini games, thirty seconds each. One round before the meeting. Just one.">미니게임이 열 가지, 한 판은 30초예요. 회의 시작 전에 딱 한 판만 하면 됩니다.</p></div>
-</section>
-<div class="duo">
-  <section class="gut" style="background:var(--pink)"><h2 data-en="167 outfits,<br>zero pockets">옷장에 옷이<br>167가지 있어요</h2><p data-en="He seems happiest as a bee.">본인은 꿀벌이 마음에 드는 눈치입니다.</p><img src="img/dog/w_2.webp" width="451" height="592" alt="꿀벌 옷을 입은 웰시코기" data-en-label="A corgi dressed as a bee" loading="lazy"></section>
-  <section class="gut" style="background:var(--sky)"><h2 data-en="sometimes<br>there is a rocket">가끔 로켓도<br>탑니다</h2><p data-en="A few laps around the screen, then a soft landing.">화면을 몇 바퀴 돌고 살포시 내려앉아요.</p><img src="img/dog/rocket.webp" width="681" height="659" alt="로켓가방을 메고 나는 웰시코기" data-en-label="A corgi flying with a rocket backpack" class="fly" loading="lazy"></section>
-</div>
 <section class="last">
   <div class="gut"><h2 data-en="what he does all day">하루 종일 뭐 하냐면요</h2>
   <p style="max-width:32em;margin:16px 0 24px" data-en="He is in before you, plays through lunch and falls asleep first. Go through the day and try things out.">아침에 먼저 와 있고, 점심엔 놀고, 밤엔 먼저 잡니다. 시간대별로 직접 만져 볼 수 있게 적어 뒀어요.</p>
   <a class="big" href="day.html" data-en="See his day">퍼피두피의 하루 보기</a>
+  </div>
+  <div class="bits gut">
+    <figure><div class="fold"><img src="img/dog/beagle.webp" width="296" height="437" alt="열어 둔 폴더 창 위에 앉은 비글" data-en-label="A beagle sitting on an open folder window" loading="lazy"><div class="pane"><b><span data-en="New folder (4)">새 폴더 (4)</span><i></i><i></i><i></i></b><p><i></i><i></i><i></i><i></i></p></div></div><figcaption><strong data-en="sometimes he sits on your folders">가끔 폴더 위에 올라가요</strong></figcaption></figure>
+    <figure><div class="snap"><span><img src="img/dog/t_tilt.webp" width="322" height="593" alt="사진 속 강아지" data-en-label="A dog in a photo" loading="lazy"></span><img src="img/dog/t_paw.webp" width="315" height="592" alt="사진에서 나와 손을 내미는 똑같은 강아지" data-en-label="The same dog, out of the photo, giving a paw" loading="lazy"></div><figcaption><strong data-en="make him from your own dog's photo">내 강아지 사진으로 커스터마이징해요</strong><small data-en="in the works">준비 중이에요</small></figcaption></figure>
   </div>
   <div class="row"><img src="img/dog/e_shiba.webp" width="288" height="471" alt="" loading="lazy"><img src="img/dog/e_poodle.webp" width="300" height="443" alt="" loading="lazy"><img src="img/dog/e_malt.webp" width="340" height="519" alt="" loading="lazy"><img src="img/dog/e_pom.webp" width="295" height="460" alt="" loading="lazy"><img src="img/dog/e_corgi.webp" width="287" height="544" alt="" loading="lazy"></div>
 </section>
@@ -47,6 +43,6 @@
 <footer class="foot gut"><span data-en="Puppy Duppy is getting ready">퍼피두피는 출시 준비 중이에요</span><a data-insta target="_blank" rel="noopener">Instagram</a><a href="privacy.html" data-en="Privacy">개인정보 안내</a></footer>
 <canvas id="pet" aria-hidden="true"></canvas><button id="petHit" type="button" aria-label="강아지와 놀기" data-en-label="Play with the puppy"></button>
 <div class="bar"><nav aria-label="메뉴" data-en-label="Menu"><a href="index.html" aria-current="page"><i style="background:var(--red)"></i><span data-en="Home">홈</span></a><a href="day.html"><i style="background:var(--butter)"></i><span data-en="A day with him">퍼피두피의 하루</span></a><a href="#join" class="hide"><i style="background:var(--mint)"></i><span data-en="Notify me">알림 신청</span></a></nav><div class="side"><button class="lang" type="button">EN</button><time></time></div></div>
-<script src="config.js"></script><script src="site.js"></script>
+<script src="config.js"></script><script src="site.js?v=379a021c"></script>
 </body>
 </html>

@@ -25,27 +25,32 @@
   if (hours.length) { addEventListener('scroll', whichHour, { passive: true }); whichHour(); }
 
   // ---------- 그림 판 ----------
-  const SH = { hero: [508, 583, 27, 9], joy: [308, 636, 8, 8, 160, 647], walk: [340, 282, 16, 8, 164, 275], sit: [197, 283, 16, 8, 92, 275], nap: [301, 179, 12, 6, 107, 161], play: [293, 247, 8, 8, 136, 240], jump: [358, 264, 1, 1, 186, 285] }, pics = {};
-  const pic = (n) => pics[n] || (pics[n] = Object.assign(new Image(), { src: `img/dog/${n}.webp` })), ok = (i) => i.complete && i.naturalWidth;
+  const SH = { walk: [245, 203, 32, 8, 118, 197], sit: [143, 203, 32, 8, 67, 197], nap: [216, 129, 36, 6, 77, 116], play: [210, 178, 16, 8, 97, 172], jump: [256, 190, 1, 1, 133, 204] }, pics = {};
+  const pic = (n) => pics[n] || (pics[n] = Object.assign(new Image(), { src: `img/dog/${n}.webp?v=2` })), ok = (i) => i.complete && i.naturalWidth;
   const cell = (x, n, f, X, Y, w, h) => { const [cw, ch, , cols] = SH[n]; x.drawImage(pic(n), f % cols * cw, (f / cols | 0) * ch, cw, ch, X, Y, w, h); };
   const mouse = { x: innerWidth * .4, y: innerHeight * .5, moved: 0 };
   addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = performance.now(); }, { passive: true });
 
-  // ---------- 첫 화면의 큰 강아지: 마우스를, 글을 쓸 때는 쓰는 곳을 쳐다본다 ----------
-  const big = $('#hero'); let joy = 0;
-  if (big) {
-    const x = big.getContext('2d'); let a = 4, b = 1, last = '';
-    pic('hero').onload = () => { last = ''; };
-    big.see = (now) => {
-      const r = big.getBoundingClientRect(); if (r.bottom < 0) return; const f = document.activeElement, F = f && f.matches && f.matches('.hero input[type=email]') ? f.getBoundingClientRect() : null;
-      let tx = F ? F.left + Math.min(F.width * .7, 30 + f.value.length * 10) : mouse.x, ty = F ? F.top : mouse.y; if (touch && !F) { tx = r.left + r.width * (.5 + .7 * Math.sin(now / 1900)); ty = r.top + r.height * .25; }
-      const dx = (tx - (r.left + r.width / 2)) / (innerWidth * .5), dy = (ty - (r.top + r.height * .3)) / (innerHeight * .45), k = calm ? 1 : .16;
-      a += (Math.max(0, Math.min(8, 4 + dx * 5)) - a) * k; b += (Math.max(0, Math.min(2, 1 + dy * 1.2)) - b) * k;
-      const j = joy > now ? Math.floor(now / 1000 * 22) % 8 : -1, n = j >= 0 ? 'joy' : 'hero', q = j >= 0 ? j : Math.round(b) * 9 + Math.round(a), key = n + q; if (key === last && j < 0 || !ok(pic(n))) return; last = key;
-      x.clearRect(0, 0, big.width, big.height); if (j >= 0) { const up = Math.abs(Math.sin(now / 190)) * 46, s = .86; cell(x, 'joy', q, 254 - 160 * s, big.height - 12 - 636 * s - up, 308 * s, 636 * s); } else cell(x, 'hero', q, 0, big.height - 583, 508, 583);
-    };
+  // ---------- 첫 화면의 큰 강아지: 배경이 투명한 영상. 재생이 안 되는 기기(저전력 모드 등)에서는 사진이 그대로 보인다 ----------
+  const big = $('#hero'); let hooray = () => { };
+  function mixer(c) {      // 위쪽 절반의 색에 아래쪽 절반의 투명도를 입혀 그린다
+    const g = c.getContext('webgl', { premultipliedAlpha: true, antialias: false, depth: false }); if (!g) return null; const P = g.createProgram();
+    for (const [k, s] of [[g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'], [g.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){float y=clamp(v.y,.002,.998)*.5;vec3 c=texture2D(t,vec2(v.x,y)).rgb;float a=clamp((texture2D(t,vec2(v.x,y+.5)).g-.05)/.9,0.,1.);gl_FragColor=vec4(c*a,a);}']]) { const q = g.createShader(k); g.shaderSource(q, s); g.compileShader(q); g.attachShader(P, q); }
+    g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) return null; g.useProgram(P); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(P, 0, 'p'); g.vertexAttribPointer(g.getAttribLocation(P, 'p'), 2, g.FLOAT, false, 0, 0);
+    g.bindTexture(g.TEXTURE_2D, g.createTexture()); for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
+    return (v) => { if (g.isContextLost()) return false; g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v); g.drawArrays(g.TRIANGLES, 0, 3); return true; };
   }
-
+  const paint = big && !calm && mixer($('canvas', big));
+  if (paint) {
+    const [idle, joy] = $$('video', big), onFrame = (v, f) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : requestAnimationFrame(f)); let seen = true, cur = idle; const play = (v) => { const p = v.play(); if (p) p.catch(() => { }); };
+    for (const v of [idle, joy]) { v.muted = true; const next = () => { if (cur === v && v.readyState > 1 && !v.paused) big.classList.toggle('on', paint(v)); onFrame(v, next); }; onFrame(v, next); }
+    const wake = () => { if (seen && !document.hidden && cur.paused) play(cur); }; play(idle);
+    for (const n of ['pointerdown', 'touchend', 'keydown']) addEventListener(n, wake, { passive: true }); document.addEventListener('visibilitychange', wake);
+    new IntersectionObserver((q) => { seen = q[q.length - 1].isIntersecting; if (seen) wake(); else cur.pause(); }).observe(big);
+    for (const f of $$('.hero form')) f.addEventListener('focusin', () => { if (joy.preload === 'none') { joy.preload = 'auto'; joy.load(); } }, { once: true });
+    joy.addEventListener('playing', () => { cur = joy; idle.pause(); }); joy.addEventListener('ended', () => { idle.currentTime = 0; cur = idle; play(idle); });
+    hooray = () => play(joy);
+  }
   // ---------- 작업 표시줄 위의 작은 강아지 ----------
   const pet = $('#pet'), hit = $('#petHit'), P = { x: -80, dir: 1, st: 'walk', t: 0, idle: 0, jump: 0 };
   {
@@ -59,15 +64,15 @@
       if (P.jump) { P.jump -= dt * 1.7; if (P.jump <= 0) { P.jump = 0; P.st = 'play'; P.idle = 0; P.t = 0; } }
       else if (P.st === 'walk' ? far > 6 : far > h * .9) { P.st = 'walk'; P.dir = d > 0 ? 1 : -1; P.idle = 0; P.x += Math.sign(d) * Math.min(far, v * dt); } else { P.idle += dt; P.st = nowAt && nowAt[0] === 23 || P.idle > 14 ? 'nap' : P.st === 'play' && P.idle < 2.4 ? 'play' : 'sit'; }
       if (calm) { P.x = Math.max(walkable()[0], Math.min(walkable()[1], g)); if (P.st === 'walk') P.st = 'sit'; }
-      P.t += dt; const n = P.jump ? 'jump' : P.st, [cw, ch, N, , ax, ay] = SH[n], f = calm ? 0 : Math.floor(P.t * ({ walk: 19, sit: 24, nap: 4, play: 24 }[n] || 1)) % N, up = P.jump ? Math.sin(P.jump * Math.PI) * 62 : 0, key = n + f + P.dir + up; if (!ok(pic(n))) return;
+      P.t += dt; const n = P.jump ? 'jump' : P.st, [cw, ch, N, , ax, ay] = SH[n], f = calm ? 0 : Math.floor(P.t * ({ walk: 38, sit: 48, nap: 12, play: 48 }[n] || 1)) % N, up = P.jump ? Math.sin(P.jump * Math.PI) * 62 : 0, key = n + f + P.dir + up; if (!ok(pic(n))) return;
       const w = pet.clientWidth || 170; pet.style.transform = `translateX(${(P.x - w / 2).toFixed(1)}px)`; hit.style.transform = `translateX(${(P.x - hit.clientWidth / 2).toFixed(1)}px)`; if (key === was) return; was = key;
-      const k = 200 / 280 * (P.jump ? .9 : 1); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 340, 260); x.translate(170, 252 - up); x.scale(P.dir * k, k); cell(x, n, f, -ax, -ay, cw, ch);
+      const k = P.jump ? .9 : 1; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 340, 260); x.translate(170, 252 - up); x.scale(P.dir * k, k); cell(x, n, f, -ax, -ay, cw, ch);
     };
   }
-  let then = performance.now(); const beat = (now) => { const dt = Math.min(.05, (now - then) / 1000); then = now; if (big) big.see(now); pet.see(dt); requestAnimationFrame(beat); }; requestAnimationFrame(beat);
+  let then = performance.now(); const beat = (now) => { const dt = Math.min(.05, (now - then) / 1000); then = now; pet.see(dt); requestAnimationFrame(beat); }; requestAnimationFrame(beat);
 
   // ---------- 신청 ----------
-  const here = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), cheer = () => { joy = performance.now() + 4200; P.jump = 1; };
+  const here = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), cheer = () => { hooray(); P.jump = 1; };
   for (const f of $$('form')) {
     const note = $('.note', f), mail = $('[type=email]', f), yes = $('[type=checkbox]', f), go = $('.field button', f), say = (a, b) => { note.textContent = t(a, b); };
     f.noValidate = true; f.addEventListener('input', () => { note.textContent = ''; mail.removeAttribute('aria-invalid'); });
