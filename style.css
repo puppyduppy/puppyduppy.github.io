@@ -45,8 +45,11 @@ button, input { font: inherit; letter-spacing: inherit; }
 #hero img, #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #hero canvas, #hero.on img { opacity: 0; }
 #hero.on canvas { opacity: 1; }
-/* 작게 숨기면 브라우저가 장면을 건너뛴다. 제 크기로 두고 투명하게만 한다 */
-#hero video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+/* 완전히 투명하게 숨기면 브라우저가 장면을 건너뛴다. 작게 해서 강아지 가슴 뒤에 실제로 그려지게 둔다 */
+#hero { isolation: isolate; }
+#hero video { position: absolute; z-index: -1; left: 52%; bottom: 40%; width: 12px; height: 26px; pointer-events: none; }
+#hero video + video { left: 47%; }
+
 /* 신청 */
 form { max-width: 560px; }
 .field { display: flex; padding: 6px; border-radius: 999px; background: #fff; }

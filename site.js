@@ -42,8 +42,8 @@
   }
   const paint = big && !calm && mixer($('canvas', big));
   if (paint) {
-    const [idle, joy] = $$('video', big), onFrame = (v, f) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : requestAnimationFrame(f)); let seen = true, cur = idle; const play = (v) => { const p = v.play(); if (p) p.catch(() => { }); };
-    for (const v of [idle, joy]) { v.muted = true; const next = () => { if (cur === v && v.readyState > 1 && !v.paused) big.classList.toggle('on', paint(v)); onFrame(v, next); }; onFrame(v, next); }
+    const [idle, joy] = $$('video', big), play = (v) => { const p = v.play(); if (p) p.catch(() => { }); }; let seen = true, cur = idle;
+    idle.muted = joy.muted = true; const draw = () => { if (cur.readyState > 1 && !cur.paused) big.classList.toggle('on', paint(cur)); requestAnimationFrame(draw); }; requestAnimationFrame(draw);      // 영상의 새 장면 신호는 가끔 빠져서, 화면이 바뀔 때마다 그린다
     const wake = () => { if (seen && !document.hidden && cur.paused) play(cur); }; play(idle);
     for (const n of ['pointerdown', 'touchend', 'keydown']) addEventListener(n, wake, { passive: true }); document.addEventListener('visibilitychange', wake);
     new IntersectionObserver((q) => { seen = q[q.length - 1].isIntersecting; if (seen) wake(); else cur.pause(); }).observe(big);
