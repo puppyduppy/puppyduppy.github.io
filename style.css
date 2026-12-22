@@ -1,4 +1,6 @@
 /* 퍼피두피 사이트. 색은 인스타그램과 같다. 화면 아래 작업 표시줄이 모든 쪽의 메뉴이고, 그 위에 강아지가 산다 */
+/* --sh: 화면 높이. 휴대폰에서는 쪽을 연 순간의 높이로 고정한다(머리의 짧은 스크립트). 주소창이 접힐 때 그림이 커지지 않게 */
+:root { --sh: 100vh; }
 :root { --red: #d8392f; --ink: #2b1713; --milk: #fffaf2; --sky: #8fc8f2; --butter: #ffcf45; --pink: #ffa3ba; --mint: #9fdcc0; --violet: #c9b3f2; --night: #141d42; --bar: #191b24; --barh: calc(60px + env(safe-area-inset-bottom, 0px)); color-scheme: light; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -32,14 +34,14 @@ button, input { font: inherit; letter-spacing: inherit; }
 #petHit[hidden] { display: none; }
 
 /* 첫 화면 */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); min-height: calc(100vh - var(--barh)); min-height: calc(100svh - var(--barh)); background: var(--red); color: #fff; overflow: clip; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); min-height: calc(var(--sh) - var(--barh)); background: var(--red); color: #fff; overflow: clip; }
 .hero .say { align-self: center; padding-block: 48px; }
-.logo { width: clamp(108px, 11vw, 168px); margin-bottom: clamp(24px, 5vh, 60px); }
+.logo { width: clamp(108px, 11vw, 168px); margin-bottom: clamp(24px, var(--sh) * 0.05, 60px); }
 .logo path { stroke: #fff; }
 .hero .sub { margin: 20px 0 28px; font-size: clamp(18px, 1.5vw, 22px); max-width: 26em; }
 .hero .dog { position: relative; align-self: end; justify-self: center; }
 /* 영상 한 장에 색(위)과 투명한 정도(아래)가 같이 들어 있다. site.js 가 합쳐서 canvas 에 그리므로 바탕색과 상관없이 테두리가 없다 */
-#hero { height: min(76vh, 46vw, 640px); aspect-ratio: 720 / 792; margin-bottom: -8px; }
+#hero { height: min(var(--sh) * 0.76, 46vw, 640px); aspect-ratio: 720 / 792; margin-bottom: -8px; }
 #hero img, #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #hero canvas, #hero.on img { opacity: 0; }
 #hero.on canvas { opacity: 1; }
@@ -63,8 +65,8 @@ form { max-width: 560px; }
 /* 첫 쪽 아래 */
 .last { background: var(--butter); padding-block: clamp(56px, 8vw, 110px) 0; }
 .last .row { display: flex; justify-content: center; margin-top: 40px; }
-.last .row img { height: min(38vh, 24vw, 340px); width: auto; margin: 0 -1.2vw -8px; align-self: end; }
-.last .row img:nth-child(3) { z-index: 2; height: min(42vh, 27vw, 380px); }
+.last .row img { height: min(var(--sh) * 0.38, 24vw, 340px); width: auto; margin: 0 -1.2vw -8px; align-self: end; }
+.last .row img:nth-child(3) { z-index: 2; height: min(var(--sh) * 0.42, 27vw, 380px); }
 .bits { display: grid; grid-template-columns: 1fr 1fr; gap: 40px max(24px, 5vw); margin-top: clamp(48px, 6vw, 88px); }
 .bits figure { margin: 0; display: flex; flex-direction: column; }
 .bits figcaption { margin-top: 20px; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; }
@@ -90,14 +92,14 @@ form { max-width: 560px; }
 .foot a { padding-block: 8px; }
 
 /* 하루 */
-.open { background: var(--red); color: #fff; padding-block: clamp(48px, 8vw, 104px) clamp(150px, 20vh, 200px); }
+.open { background: var(--red); color: #fff; padding-block: clamp(48px, 8vw, 104px) clamp(150px, var(--sh) * 0.20, 200px); }
 .open p { margin-top: 20px; max-width: 32em; font-size: clamp(18px, 1.5vw, 22px); }
-.hour { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 4vw; min-height: calc(100vh - var(--barh)); overflow: clip; }
+.hour { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 4vw; min-height: calc(var(--sh) - var(--barh)); overflow: clip; }
 .hour .txt { align-self: center; padding-block: 40px 104px; }
 .hour h2 span { display: block; opacity: .62; }
 .hour .txt > p { margin-top: 18px; max-width: 27em; }
-.stage { position: relative; align-self: end; display: flex; justify-content: center; align-items: flex-end; min-height: min(76vh, 640px); }
-.stage > img { height: min(70vh, 40vw, 580px); width: auto; margin-bottom: -14px; }
+.stage { position: relative; align-self: end; display: flex; justify-content: center; align-items: flex-end; min-height: min(var(--sh) * 0.76, 640px); }
+.stage > img { height: min(var(--sh) * 0.70, 40vw, 580px); width: auto; margin-bottom: -14px; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .opts button { min-height: 46px; padding: 6px 17px; border: 2px solid currentColor; border-radius: 999px; background: none; color: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .opts button:hover { background: rgba(43, 23, 19, .1); }
@@ -116,7 +118,7 @@ form { max-width: 560px; }
 .win b i:first-of-type { margin-left: auto; }
 .win b i:last-of-type { background: var(--red); }
 .win p { padding: 20px 24px; font-size: 17px; line-height: 1.8; color: #333a48; }
-.nine .stage { height: min(76vh, 640px); }
+.nine .stage { height: min(var(--sh) * 0.76, 640px); }
 .nine .stage > img { position: absolute; left: 30%; bottom: 53.2%; height: 43%; margin: 0; transition: bottom .55s cubic-bezier(.5, 0, .9, .6), left .4s; }
 .nine .moved .win { transform: translate(9%, -34%) rotate(1.5deg); }
 .nine .moved > img { bottom: -8px; left: 8%; }
@@ -128,7 +130,7 @@ form { max-width: 560px; }
 .lunch .txt { padding-right: max(24px, 6vw); }
 .train { background: var(--butter); }
 .salon { background: var(--violet); }
-.salon .stage > img { height: min(72vh, 42vw, 600px); }
+.salon .stage > img { height: min(var(--sh) * 0.72, 42vw, 600px); }
 .wear { background: var(--pink); }
 .night { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); background: var(--night); color: #fff; }
 .night .stage { background: radial-gradient(circle at 50% 78%, rgba(255, 210, 145, .34), transparent 62%); }
@@ -137,7 +139,7 @@ form { max-width: 560px; }
 .night .txt { padding-bottom: 150px; }
 
 /* 안내 쪽 */
-.paper { background: var(--milk); min-height: 100vh; padding-block: clamp(40px, 7vw, 96px) 170px; }
+.paper { background: var(--milk); min-height: var(--sh); padding-block: clamp(40px, 7vw, 96px) 170px; }
 .paper h1 { font-size: clamp(34px, 4.4vw, 60px); margin-bottom: 28px; }
 .paper dl { max-width: 720px; margin: 0; }
 .paper dt { margin-top: 28px; font-weight: 900; font-size: 20px; letter-spacing: -.03em; }
@@ -149,7 +151,7 @@ form { max-width: 560px; }
   .hero .say { padding-block: 24px 6px; }
   .logo { width: 92px; margin-bottom: 20px; }
   .hero .sub { margin: 12px 0 18px; font-size: 17px; }
-  #hero { height: clamp(180px, calc(100vh - 500px), 340px); height: clamp(180px, calc(100svh - 500px), 340px); }
+  #hero { height: clamp(180px, calc(var(--sh) - 500px), 340px); }
   .hero .note { min-height: 0; margin-top: 6px; }
   .field input { padding-left: 18px; }
   .field button { padding: 0 20px; }
