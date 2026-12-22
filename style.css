@@ -87,8 +87,7 @@ form { max-width: 560px; }
 .fold p i { position: relative; flex: 0 1 74px; aspect-ratio: 5 / 3.7; margin-top: 8px; border-radius: 2px 7px 7px 7px; background: var(--sky); }
 .fold p i::before { content: ""; position: absolute; left: 0; bottom: calc(100% - 2px); width: 46%; height: 9px; border-radius: 5px 5px 0 0; background: #6fb0e2; }
 .snap > span { position: absolute; left: 3%; bottom: 3%; width: 46%; height: 84%; padding: 12px 12px 44px; background: #fff; box-shadow: 0 14px 30px rgba(120, 70, 0, .22); transform: rotate(-5deg); }
-.snap > span::before { content: ""; position: absolute; inset: 12px 12px 44px; background: var(--mint); }
-.snap > span img { position: absolute; left: 12px; bottom: 44px; width: calc(100% - 24px); height: calc(100% - 56px); padding: 6% 0 0; object-fit: cover; object-position: 50% 0; }
+.snap > span img { width: 100%; height: 100%; object-fit: cover; object-position: 92% 50%; }
 .snap > img { position: absolute; right: 8%; bottom: 0; height: 97%; width: auto; }
 .last .field { box-shadow: 0 0 0 3px var(--ink); }
 .last .field:focus-within { box-shadow: 0 0 0 5px var(--red); }
