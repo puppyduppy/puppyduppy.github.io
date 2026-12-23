@@ -107,11 +107,6 @@ form { max-width: 560px; }
 .opts button { min-height: 46px; padding: 6px 17px; border: 2px solid currentColor; border-radius: 999px; background: none; color: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .opts button:hover { background: rgba(43, 23, 19, .1); }
 .opts button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
-.opts .dot { width: 46px; padding: 0; border-color: transparent; background: var(--c); box-shadow: inset 0 0 0 2px rgba(43, 23, 19, .25); }
-.opts .dot:hover { background: var(--c); }
-.opts .dot[aria-pressed=true] { background: var(--c); border-color: var(--violet); box-shadow: 0 0 0 3px var(--ink); }
-.lab { margin-top: 22px; font-weight: 900; font-size: 16px; }
-.lab + .opts { margin-top: 8px; }
 .tell { min-height: 3.3em; margin-top: 18px !important; font-weight: 700; }
 
 .nine { background: var(--sky); }
@@ -135,6 +130,7 @@ form { max-width: 560px; }
 .salon { background: var(--violet); }
 .salon .stage > img { height: min(var(--sh) * 0.72, 42vw, 600px); }
 .wear { background: var(--pink); }
+.wear .stage > img { height: min(var(--sh) * 0.80, 45vw, 650px); }
 .night { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); background: var(--night); color: #fff; }
 .night .stage { background: radial-gradient(circle at 50% 78%, rgba(255, 210, 145, .34), transparent 62%); }
 .night .stage > img { height: auto; width: min(88%, 660px); margin-bottom: -26px; }
@@ -172,6 +168,7 @@ form { max-width: 560px; }
   .stage { min-height: 0; padding-top: 24px; }
   .stage > img { height: min(100vw, 430px); }
   .salon .stage > img { height: min(104vw, 450px); }
+  .wear .stage > img { height: min(116vw, 500px); }
   .nine .stage { height: 430px; margin-inline: 12px; }
   .night .txt { padding-bottom: 30px; }
   .night .stage { padding-bottom: 60px; }

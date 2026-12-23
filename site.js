@@ -92,9 +92,9 @@
 
   // ---------- 하루 쪽 ----------
   const swap = async (img, src) => { img.dataset.want = src; const i = new Image(); i.src = src; try { await i.decode(); } catch (e) { return; } if (img.dataset.want === src) img.src = src; };
-  function choices(box, list, pick, o = {}) {      // 고르는 단추들
-    if (!box) return; const B = list.map((q, i) => { const b = document.createElement('button'); b.type = 'button'; if (o.dot) { b.className = 'dot'; b.style.setProperty('--c', q[2]); } b.onclick = () => { B.forEach((z) => z.setAttribute('aria-pressed', z === b)); pick(i, true); }; b.setAttribute('aria-pressed', i === 0); box.append(b); return b; });
-    heard.push(() => B.forEach((b, i) => { const s = t(list[i][0], list[i][1]); if (o.dot) { b.setAttribute('aria-label', s); b.title = s; } else b.textContent = s; }));
+  function choices(box, list, pick) {      // 고르는 단추들
+    if (!box) return; const B = list.map((q, i) => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => { B.forEach((z) => z.setAttribute('aria-pressed', z === b)); pick(i, true); }; b.setAttribute('aria-pressed', i === 0); box.append(b); return b; });
+    heard.push(() => B.forEach((b, i) => { const s = t(list[i][0], list[i][1]); b.textContent = s; }));
   }
   const GAME = [['hurdle', '허들 넘기', 'Hurdles', '달리다가 폴짝. 공중에 뜬 뼈다귀는 덤이에요.', 'Run, hop, grab the floating bones.'], ['whack', '두더지 잡기', 'Mole tap', '뿅망치로 톡. 화분을 치면 점수가 깎여요.', 'Bop the moles. Mind the flower pots.'], ['catch', '간식 받기', 'Snack catch', '초콜릿, 포도, 양파는 강아지에게 위험해요. 피하세요.', 'Dodge the chocolate, grapes and onions. They are bad for dogs.'], ['disc', '원반 던지기', 'Frisbee', '원이 딱 겹칠 때 누르면 뛰어올라 물어요.', 'Tap as the rings meet and he leaps for it.'], ['cups', '컵 속 간식 찾기', 'Three cups', '간식이 든 컵을 끝까지 쳐다보세요. 점점 빨라져요.', 'Keep your eye on the snack. It speeds up.'], ['beat', '리듬 재주', 'Beat tricks', '박자에 맞춰 손, 인사, 만세.', 'Paw, bow and hooray, on the beat.'], ['pairs', '친구 짝 맞추기', 'Puppy pairs', '뒤집은 카드에서 같은 강아지를 찾아요.', 'Flip two cards, match the puppies.'], ['bounce', '풍선 트램펄린', 'Balloon bounce', '통통 뛰며 풍선을 팡. 먹구름은 피하세요.', 'Bounce up and pop balloons. Avoid the storm cloud.'], ['tug', '줄다리기', 'Tug of war', '초록 칸에서 누르면 영차. 가운데일수록 세요.', 'Hit the green zone and pull.'], ['find', '우리 아이 찾기', 'Spot your pup', '닮은 강아지들 사이에서 우리 아이를 찾아요.', 'Find yours in a crowd of lookalikes.']];
   if ($('#games')) {
@@ -109,12 +109,10 @@
     }); $$('#tricks button').forEach((b) => b.setAttribute('aria-pressed', false)); heard.push(said);
   }
   if ($('#cuts')) {
-    const im = $('#cutImg'); let c = 2, f = 0; const show = () => swap(im, `img/dog/c${c}_${f}.webp`), CUT = [['짧은 여름컷', 'Summer trim'], ['테디베어컷', 'Teddy bear'], ['브로콜리컷', 'Broccoli'], ['사자컷', 'Lion'], ['나팔바지컷', 'Bell-bottoms'], ['뽀송뽀송', 'Blow-dry']];
-    choices($('#cuts'), CUT, (i) => { c = i; show(); }); $$('#cuts button').forEach((b, i) => b.setAttribute('aria-pressed', i === 2));
-    choices($('#furs'), [['크림', 'Cream', '#cf9a5b'], ['진한 갈색', 'Deep tan', '#a0713d'], ['초코', 'Chocolate', '#54362c'], ['실버', 'Silver', '#b9b9ba'], ['블랙', 'Black', '#26262a'], ['분홍', 'Pink', '#f3a9c0']], (i) => { f = i; show(); }, { dot: 1 });
+    const im = $('#cutImg'); choices($('#cuts'), [['기본', 'Natural'], ['동그란 컷', 'Round cut'], ['여름 컷', 'Summer cut']], (i) => swap(im, `img/dog/cut_${i}.webp`));
   }
   if ($('#looks')) {
-    const im = $('#lookImg'); choices($('#looks'), [['트렌치코트와 베레모', 'Trench and beret'], ['꿀벌', 'Bumblebee'], ['우주복', 'Space suit'], ['개구리 우비', 'Frog raincoat'], ['턱시도', 'Tuxedo'], ['파란 한복', 'Blue hanbok'], ['공룡', 'Dinosaur'], ['하와이안 셔츠', 'Aloha shirt'], ['그냥 맨몸', 'Nothing at all']], (i) => swap(im, `img/dog/w_${i === 8 ? 0 : i + 1}.webp`));
+    const im = $('#lookImg'); choices($('#looks'), [['세일러복', 'Sailor dress'], ['색동 한복', 'Rainbow hanbok'], ['산타', 'Santa'], ['공주 드레스', 'Princess dress'], ['꽃무늬 원피스', 'Flower dress'], ['꿀벌', 'Bumblebee'], ['노란 우비', 'Yellow raincoat'], ['우주복', 'Space suit'], ['그냥 맨몸', 'Nothing at all']], (i) => swap(im, `img/dog/pug_${i === 8 ? 0 : i + 1}.webp`));
   }
   if ($('#winGo')) {
     const s = $('.nine .stage'), tell = $('#winTell'), b = $('#winGo'); let on = false; const said = () => { b.textContent = on ? t('창을 제자리에 놓기', 'Put the window back') : t('창을 옮겨 보기', 'Move the window'); tell.textContent = on ? t('앉아 있던 애가 떨어졌어요. 삐진 건 아니에요.', 'He was sitting there. He is fine.') : ''; };
