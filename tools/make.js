@@ -75,25 +75,25 @@ const hour = (cls, at, ko, en, body, stage) => `<section class="hour ${cls}" dat
   ${body}</div>
   <div class="stage">${stage}</div>
 </section>`;
-page('day.html', 'day.html', '퍼피두피의 하루', 'A day with Puppy Duppy', '아침 9시부터 밤 11시 47분까지, 모니터에 사는 강아지가 하는 일.', `<main>
+page('day.html', 'day.html', '퍼피두피의 하루', 'A day with Puppy Duppy', '아침 9시부터 새벽 1시 12분까지, 모니터에 사는 강아지가 하는 일.', `<main>
 <section class="open gut">${e('h1', '퍼피두피의 하루', 'a day with<br>Puppy Duppy')}${e('p', '모니터에 사는 강아지가 아침부터 밤까지 하는 일입니다. 아래 작업 표시줄에 있는 애도 같이 다녀요. 눌러 보셔도 됩니다.', 'What a puppy on your screen gets up to, morning to night. The one on the taskbar is coming with you. Yes, you can click him.')}</section>
 ${hour('nine', '9:00', ['오전 9:00', '출근하면<br>먼저 와 있어요'], ['9:00 am', 'he got here<br>before you'],
   `${e('p', '작업 표시줄 위를 걷고, 마우스를 졸졸 따라오고, 열어 둔 창 위에 올라가 앉습니다. 일은 안 도와줘요.', 'He walks along the taskbar, trails your cursor and sits on whatever window you have open. He does not help with the work.')}<div class="opts"><button id="winGo" type="button"></button></div><p class="tell" id="winTell" role="status"></p>`,
   `<div class="win"><b>${e('span', '보고서_최종_진짜최종', 'report_final_FINAL')}<i></i><i></i><i></i></b>${e('p', '1. 추진 배경<br>강아지가 화면 위에 앉아 있습니다.<br>집중이 되지 않습니다.', '1. Background<br>There is a puppy on my window.<br>I cannot focus.')}</div>${img('dog/beagle', 296, 437, '창 위에 앉은 비글', 'A beagle sitting on the window')}`)}
-${hour('lunch', '12:30', ['오후 12:30', '점심시간엔<br>강아지랜드'], ['12:30 pm', 'lunch break in<br>Puppy Land'],
-  `${e('p', '미니게임이 열 가지 있어요. 한 판은 30초이고, 모은 코인으로 옷을 삽니다.', 'Ten mini games, thirty seconds each. Win coins, buy outfits.')}<div class="opts" id="games"></div><p class="tell" id="gameTell" role="status"></p>`,
-  '<img id="gameImg" src="img/game/hurdle.webp" width="944" height="528" alt="">')}
+${hour('lunch', '12:30', ['오후 12:30', '점심시간엔<br>마당에서 한 판'], ['12:30 pm', 'lunch break,<br>one quick game'],
+  `${e('p', '미니게임이 열한 가지 있어요. 뭐가 나올지는 매번 달라요. 모은 코인으로 옷을 삽니다.', 'Eleven mini games, and you never know which one is next. Win coins, buy outfits.')}<div class="opts" id="games"></div><p class="tell" id="gameTell" role="status"></p>`,
+  '<img id="gameImg" src="img/game/hurdle.webp?v=2" width="944" height="528" alt="">')}
 ${hour('train', '15:00', ['오후 3:00', '&ldquo;앉아!&rdquo;를<br>배우는 시간'], ['3:00 pm', 'time to learn<br>&ldquo;sit&rdquo;'],
   `${e('p', '재주는 모두 20가지예요. 말을 골라서 시켜 보세요.', 'There are 20 tricks to teach. Pick a word and ask him.')}<div class="opts" id="tricks"></div><p class="tell" id="trickTell" role="status"></p>`,
   img('dog/t_bow', 505, 562, '재주를 배우는 허스키', 'A husky learning tricks', 'id="trickImg"'))}
-${hour('salon', '17:00', ['오후 5:00', '미용실<br>예약이 있어요'], ['5:00 pm', 'he has a hair<br>appointment'],
-  `${e('p', '오늘은 어떤 컷으로 할까요? 골라 주시면 바로 깎아 드려요.', 'Which cut today? Pick one and he is done in a second.')}<div class="opts" id="cuts"></div>`,
-  img('dog/cut_0', 480, 580, '미용실에 온 말티즈', 'A Maltese at the groomer', 'id="cutImg"'))}
+${hour('care', '17:00', ['오후 5:00', '밥 달라고<br>쳐다봐요'], ['5:00 pm', 'he is staring.<br>must be dinner'],
+  `${e('p', '배가 고프거나 심심하면 머리 위에 작은 아이콘이 떠요. 눌러서 챙겨 주세요. 깜빡해도 떠나지는 않아요.', 'When he is hungry or bored, a small icon pops up over his head. Click it to look after him. Forget once and he still stays.')}<div class="opts" id="cares"></div><p class="tell" id="careTell" role="status"></p>`,
+  img('dog/c_wait', 640, 580, '밥을 기다리는 시바', 'A Shiba waiting for dinner', 'id="careImg"'))}
 ${hour('wear', '19:00', ['오후 7:00', '옷장 앞에서<br>한참 고민해요'], ['7:00 pm', 'nothing<br>to wear'],
-  `${e('p', '옷장에 167가지가 있습니다. 오늘은 뭘 입힐까요?', 'He owns 167 things. What is it today?')}<div class="opts" id="looks"></div>`,
+  `${e('p', '상점에 옷과 소품이 167가지 있어요. 산 건 옷장에 걸어 두고 골라 입힙니다. 오늘은 뭘 입힐까요?', 'The shop has 167 outfits and extras. Whatever you buy hangs in his closet. What is it today?')}<div class="opts" id="looks"></div>`,
   img('dog/pug_1', 420, 620, '옷을 갈아입는 퍼그', 'A pug trying on outfits', 'id="lookImg"'))}
-${hour('night', '23:47', ['오후 11:47', '저는 야근 중이고<br>얘는 자는 중'], ['11:47 pm', "I'm working late.<br>he is not."],
-  `${e('p', '일이 끝나면 집으로 돌려보내면 됩니다. 개집에서 자고 내일 또 먼저 와 있어요. 나오는 날 알려 드릴까요?', 'When you are done, send him home to his doghouse. Tomorrow he will be in before you again. Want to know when he arrives?')}${form()}`,
+${hour('night', '1:12', ['오전 1:12', '저는 야근 중이고<br>얘는 자는 중'], ['1:12 am', "I'm working late.<br>he is not."],
+  `${e('p', '새벽 1시가 되면 개집 옆에서 먼저 잡니다. 자는 시간은 바꿀 수 있어요. 일이 끝나면 집으로 돌려보내세요. 내일 또 먼저 와 있을 거예요. 나오는 날 알려 드릴까요?', 'At 1 am he curls up by his doghouse. You can change his bedtime. When you are done, send him home, and tomorrow he will be in before you again. Want to know when he arrives?')}${form()}`,
   img('dog/golden', 631, 439, '잠든 골든 리트리버', 'A sleeping golden retriever'))}
 </main>
 ${foot}`, 'hours');

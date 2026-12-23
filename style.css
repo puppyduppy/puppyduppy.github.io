@@ -127,8 +127,8 @@ form { max-width: 560px; }
 .lunch .stage::after { content: ""; width: 34%; height: 74px; background: linear-gradient(var(--bar) 0 0) 50% 0 / 34% 100% no-repeat, linear-gradient(#2b2e3a 0 0) 0 100% / 100% 12px no-repeat; }
 .lunch .txt { padding-right: max(24px, 6vw); }
 .train { background: var(--butter); }
-.salon { background: var(--violet); }
-.salon .stage > img { height: min(var(--sh) * 0.72, 42vw, 600px); }
+.care { background: var(--violet); }
+.care .stage > img { height: min(var(--sh) * 0.72, 42vw, 600px); }
 .wear { background: var(--pink); }
 .wear .stage > img { height: min(var(--sh) * 0.80, 45vw, 650px); }
 .night { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); background: var(--night); color: #fff; }
@@ -167,7 +167,7 @@ form { max-width: 560px; }
   .lunch .txt { padding-inline: 24px; }
   .stage { min-height: 0; padding-top: 24px; }
   .stage > img { height: min(100vw, 430px); }
-  .salon .stage > img { height: min(104vw, 450px); }
+  .care .stage > img { height: min(84vw, 450px); }
   .wear .stage > img { height: min(116vw, 500px); }
   .nine .stage { height: 430px; margin-inline: 12px; }
   .night .txt { padding-bottom: 30px; }
