@@ -58,7 +58,7 @@ page('index.html', 'index.html', '퍼피두피, 모니터에 사는 강아지', 
 </section>
 <section class="last">
   <div class="gut">${e('h2', '하루 종일 뭐 하냐면요', 'what he does all day')}
-  ${e('p', '아침에 먼저 와 있고, 점심엔 놀고, 밤엔 먼저 잡니다. 시간대별로 직접 만져 볼 수 있게 적어 뒀어요.', 'He is in before you, plays through lunch and falls asleep first. Go through the day and try things out.', 'style="max-width:32em;margin:16px 0 24px"')}
+  ${e('p', '아침에 먼저 와 있고, 점심엔 놀고, 밤에도 옆에 있어요. 시간대별로 직접 만져 볼 수 있게 적어 뒀어요.', 'He is in before you, plays through lunch and is still around at night. Go through the day and try things out.', 'style="max-width:32em;margin:16px 0 24px"')}
   ${e('a', '퍼피두피의 하루 보기', 'See his day', 'class="big" href="day.html"')}
   </div>
   <div class="bits gut">
